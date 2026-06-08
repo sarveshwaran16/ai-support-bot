@@ -1,11 +1,14 @@
-from apps.embeddings import load_and_chunk, embed_chunks
+from apps.retrieval import build_index, search
 
-chunks = load_and_chunk("docs/knowledge.md")
+# build index
+build_index("docs/knowledge.md")
 
-print(f"Total chunks: {len(chunks)}")
-print("\nFirst 3 chunks:\n")
+# test search
+results = search("how do I reset my password?", top_k=3)
 
-for chunk in chunks[:3]:
-    print(f"SOURCE: {chunk['source']}")
-    print(f"TEXT: {chunk['text'][:100]}...")
+print("\nTop 3 relevant chunks:\n")
+for r in results:
+    print(f"SOURCE: {r['source']}")
+    print(f"SCORE: {r['score']}")
+    print(f"TEXT: {r['text'][:150]}...")
     print("---")

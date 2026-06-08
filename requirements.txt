@@ -4,4 +4,4 @@ groq
 python-dotenv
 pytest
 sentence-transformers
-faiss-cpu
+chromadb
