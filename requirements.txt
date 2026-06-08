@@ -1,0 +1,7 @@
+fastapi
+uvicorn
+groq
+python-dotenv
+pytest
+sentence-transformers
+faiss-cpu
